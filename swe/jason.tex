@@ -18,6 +18,7 @@
 \definecolor{secondary}{HTML}{0D47A1}
 \definecolor{accent}{HTML}{263238}
 \definecolor{links}{HTML}{1565C0}
+\newcommand{\hreful}[2]{\textcolor{VividPurple}{\href{#1}{#2}}}
 \definecolor{VividPurple}{HTML}{0D47A1}
 \definecolor{SlateGrey}{HTML}{2E2E2E}
 \definecolor{LightGrey}{HTML}{2E2E2E}
@@ -77,7 +78,7 @@
 
 \begin{document}
 \name{Jason Ernst}
-\tagline{Senior Software Engineer}
+\tagline{CTO | Principal Software Engineer | Mesh Networks, Distributed Systems \& Edge Computing}
 
 \personalinfo{%
   \github{compscidr}
@@ -87,14 +88,13 @@
   
   \email{ernstjason1@gmail.com}
   \phone{+16507401486}
-  \mailaddress{607 Canoe Court, 94065}
   \location{Redwood City, CA, United States}
 }
 
 \makecvheader
 
 \cvsection {Professional Summary}
-Experienced, distributed systems software architect \& developer. Passionate about delivering test-driven, customer-focused, high-performance, software systems. Skilled at communicating technical vision to a variety of stakeholders including executive teams, product, and business units, funding the vision, and growing the team to deliver a product.
+Technical leader with 15+ years building production distributed systems, mesh networks, and connectivity platforms for infrastructure-limited environments. Led teams from 2 to 40+ engineers, raised \$34M+ in funding, and shipped software at scale. PhD in wireless mesh networks with focus on QoS/QoE in heterogeneous networks. Deep expertise in protocol design, edge networking, and real-time communication systems from architecture through field deployment.
 
 %% Depending on your tastes, you may want to make fonts of itemize environments slightly smaller
 \AtBeginEnvironment{itemize}{\small}
@@ -106,59 +106,77 @@ Experienced, distributed systems software architect \& developer. Passionate abo
 % break across pages if things get too long.
 \begin{paracol}{2}
 
-\cvsection{Experience}
-\cvevent{Principal Software Engineer and Co-Founder}{ Peep Networks Inc. / BumpApp }{June 2022-Present} {Boston, United States}
+\cvsection{Key Achievements}
 \begin{itemize}
-\item Lead the technical development of mobile mesh network software for Android, iOS and open hardware routers.
-\item Introduced the team to test-driven software development, significantly improving reliably and decreasing manual testing time and costs
-\item Designed and implemented a multi-hop capable network stack using Wi-Fi direct, VPN client and server, and userspace networking protocols (TCP, UDP, DNS, ICMP)
-\item Setup and maintaned infrastructure using Ansible and Terraform
-\item Interviewed, hired and led a small team of contract and full-time SWEs
-\item Worked closely with product, business development, and marketing to get the app to launch in the first market.
+\item Raised \$34.13M in funding (\$32M ICO + \$2.13M MITACs grant) based on technical vision
+\item Grew Bump's mobile mesh network to \textasciitilde11K monthly active users carrying \textasciitilde1TB of traffic per month (\textasciitilde\$7.5K USD/month of mobile data)
+\item Achieved 50Mbps over multi-hop peer-to-peer mobile mesh network
+\item Reduced camera acquisition latency from 8+ seconds to 0.05s (160x improvement) in production robotics systems
+\item EB-1A immigration status (extraordinary ability in sciences)
+\end{itemize}
+
+\cvsection{Experience}
+\cvevent{CTO and Co-Founder}{ \href{https://www.youtube.com/watch?v=apfWeItRrqM&list=PL1HQc9Sqe59hFi9VfWAT68su4nLdH2DOj&index=16 } { Bump Inc. / BumpApp.xyz }} {June 2022-Present} {Boston, United States}
+\begin{itemize}
+\item Architected and led production Android mesh network for underserved markets in Brazil, scaled to \textasciitilde11K monthly active users and \textasciitilde1TB/month
+\item Designed and implemented multi-hop network stack using Wi-Fi Direct with userspace TCP/UDP/DNS/ICMP protocols; re-architected with OpenVPN achieving 50Mbps throughput
+\item Built comprehensive monitoring and observability infrastructure using Datadog and Firebase, tracking connection reliability, network performance, and device-level diagnostics across heterogeneous Android hardware
+\item Introduced test-driven development practices, significantly improving release reliability and reducing manual QA cycles
+\item Built and managed distributed team of contract and full-time engineers across infrastructure, mobile, and backend development
+\item Deployed and maintained cloud infrastructure using Ansible and Terraform; backend on Firebase (Firestore, Cloud Functions, Cloud Run) supporting real-time data synchronization across mesh deployments
 \end{itemize}
 
 \cvevent{Senior Software Engineer}{ \href{https://vimeo.com/user106461545/videos}{Rapid Robotics Inc.} }{Aug 2020-June 2022} {San Francisco, United States}
 \begin{itemize}
-\item Significant contributions to architecture of the c++ motion stack, path planning \& parameterization which is core to movement of the robot. 
-\item Designed and Implemented a backend python service to re-align waypoints in a task so the robot can be moved in an out of a workspace without reprogramming the waypoint positions using fiducial markers and cameras
-\item Improved performance and memory usage with heaptrack, perf, gdb and other runtime debugging, profiling and analysis tools. Contributed to the design and implementation of network protocols between services, and devices like cameras, sensors and robots. Integrated opentelemetry into our motion stack for realtime health and performance metrics feeding into grafana.
-\item Designed \& implemented various platform services in c++ and python including asset storage \& retrieval, neural network inference services, and a simulation backend which exposed the motion stack along with a front-end javafx 3d renderer which allows for previewing waypoints, range of motion of the arm, and  collisions within the environment.
+\item Architected core C++ motion stack including path planning and parameterization algorithms for industrial robot manipulation
+\item Designed computer vision-based waypoint re-alignment system using fiducial markers and cameras, eliminating manual reprogramming when relocating robots across workcells
+\item Optimized motion stack performance using profiling tools (heaptrack, perf, gdb), improving memory efficiency and path planning latency. Integrated OpenTelemetry for real-time health monitoring in Grafana
+\item Designed and implemented platform services in C++ and Python: asset storage/retrieval, neural network inference pipelines, and JavaFX-based simulation environment for robot motion preview and collision detection
 \end{itemize}
+
+\newpage
 
 \cvevent{Senior Software Engineer}{ \href{https://www.youtube.com/watch?v=7_L0wiW9MB0}{Osaro Inc.} }{Sept 2019-Aug 2020} {San Francisco, United States}
 \begin{itemize}
-\item Implemented event-driven inter-process/thread communication in python using ZMQ improving efficiency and performance
-\item Reduced delay in acquiring images in python from network connected Intel RealSense cameras from 8+ seconds to 0.05s
-\item Designed a distributed statsd / carbon graphite architecture for a metrics collection system to replicate metrics in a scalable manner to a globally available service
-\item Developed devops infrastructure in Saltstack and Terraform to deploy software and updates to edge devices on customer sites
+\item Implemented event-driven inter-process/thread communication using ZMQ, improving system efficiency and responsiveness
+\item Reduced image acquisition latency from Intel RealSense cameras by 160x (8s to 0.05s), enabling real-time robotic perception
+\item Designed distributed metrics collection architecture using statsd / carbon / graphite for scalable global observability
+\item Developed DevOps infrastructure in Saltstack and Terraform to deploy software and updates to edge devices on customer sites
 \end{itemize}
 
 \cvevent{CTO / Software Architect }{\href{https://www.youtube.com/playlist?list=PL1HQc9Sqe59hFi9VfWAT68su4nLdH2DOj}{RightMesh}}{2016 -- 2019}{Vancouver, Canada}
 \begin{itemize}
-\item Developed wireless protocols on Android and Linux in java which achieved 30Mbps over a 10+ hops p2p user-space mesh network.
-\item Drove initiative towards a dependency-injected layered architecture providing mux/demux-ing, routing, transport, encryption and decentralized payment layers with ethereum smart contracts.
-\item Improved the reliability of the codebase by spearheading unit tests, integration tests, system tests, instrumented tests along with tools like jacoco, checkstyle and gitlab-ci to ensure full-code coverage was required before branches were merged.
-\item Fundraising driven by my technical vision raised \$32M through an Initial Coin Offering (ICO), MITACs, SRED and NSERC, which grew technical team from myself to 15 local developers, and 40 remote developers across 4 offices of which I was the lead as CTO.
+\item Developed wireless mesh protocols on Android and Linux achieving 30Mbps over 10+ hop peer-to-peer user-space network
+\item Drove architecture evolution toward dependency-injected layered design: mux/demux, routing, transport, encryption, and decentralized payment layers with Ethereum smart contracts
+\item Established comprehensive testing culture with unit, integration, system, and instrumented tests using JaCoCo, Checkstyle, and GitLab CI requiring full code coverage before merge
+\item Led fundraising efforts raising \$32M through ICO, MITACs, SRED and NSERC grants, scaling team from 1 to 55 engineers across 4 offices
 \end{itemize}
 
 \cvevent{CTO / Software Architect}{ \href{https://www.youtube.com/playlist?list=PL1HQc9Sqe59hfpogQN5kNTqNuThDw2oZ_}{Redtree Robotics} }{2014 -- 2016} {Guelph, Canada}
 \begin{itemize}
-\item Developed c/c++ middleware, custom Linux kernel \& driver for IEEE 802.11 mesh networking, Bluetooth and 4G for our plug-and-play swarm robotics hardware platform. Managed a small team of devs.
+\item Developed C/C++ middleware, custom Linux kernel and IEEE 802.11 mesh networking drivers with Bluetooth and 4G integration for plug-and-play swarm robotics platform. Managed small engineering team.
 \end{itemize}
 
 \cvevent{Web Developer}{ Conestoga College }{2008-2009} {Kitchener, Canada}
 \begin{itemize}
-\item Developed and maintained school websites using java, tomcat and oracle db. Hired co-op and mentored co-op students.
+\item Developed and maintained institutional websites using Java, Tomcat and Oracle DB. Hired and mentored co-op students.
 \end{itemize}
 
 
 \cvsection{Technical Skills}
-\cvskill{Java, Android, Jacoco, Dep Injection \& Mocking}{5}
-\cvskill{CI/CD, Docker, Checkstyle, Lombok, Ansible}{5}
-\cvskill{Protocol Design \& Implementation, Concurrency}{5}
-\cvskill{RxJava, C/C++, Makefile, Shell Scripting, PHP}{4}
-\cvskill{Javascript, SQL, Schema Design, Python, Kotlin}{3}
-\cvskill{OpenCV, Tensorflow, Terraform, K8s, Go, Rust}{2}
+\textbf{Languages \& Frameworks:} Kotlin, Java, C/C++, Python, Rust, JavaScript, Go
+
+\smallskip
+
+\textbf{Mobile \& Robotics:} Android SDK, Jetpack Compose, Bluetooth/BLE, OpenCV, Intel RealSense, TensorFlow, ROS
+
+\smallskip
+
+\textbf{Infrastructure \& DevOps:} Docker, Ansible, Terraform, K8s, CI/CD, Firebase, Datadog, GCP, AWS
+
+\smallskip
+
+\textbf{Systems \& Networking:} Protocol Design, Concurrency, OpenVPN, Tailscale, Mesh Networks, libp2p, NAT Traversal
 
 \divider
 
@@ -171,23 +189,26 @@ Experienced, distributed systems software architect \& developer. Passionate abo
 \end{itemize}
 \smallskip
 
+\cvsection{Open Source}
+\smallskip
+\begin{itemize}
+    \item \hreful{https://github.com/compscidr/ipfs_indexer}{IPFS Indexer}: Decentralized search engine in Rust using libp2p for P2P content discovery
+    \item \hreful{https://github.com/compscidr}{Kotlin networking libraries}: Userspace network stack (\hreful{https://github.com/compscidr/knet}{knet}), \hreful{https://github.com/compscidr/icmp}{ICMP}, and \hreful{https://github.com/compscidr/packetdumper}{packet capture} with Wireshark/pcapng support for Android
+\end{itemize}
+\smallskip
+
 \cvsection{Invited Talks}
 \smallskip
 \begin{itemize}
     \item Standing Committee on Industry, Science \& Technology, Government of Canada, 2019.
-    \item MNM Workshop, TMA Conference 2019: Keynote
-    \item Pint of Science 2019: Invited Speaker
     \item AIDecentralized 2018: Keynote and Panelist
 \end{itemize}
 
 \cvsection{Research \& Patents}
 \smallskip
 \begin{itemize}
-\item W. Cai, Z. Wang, J.B Ernst, Z. Hong, C Feng, VCM Leung. Decentralized applications: The blockchain-empowered software system, IEEE Access 6. 2018.
 \item Jason B Ernst. Method for establishing network clusters between networked devices. Provisional(US 62343056), 2016.
-\item Jason B Ernst, Stefan C Kremer, and Joel JPC Rodrigues. Heterogeneous wireless network RAT selection with multiple operators and service contracts. in IEEE International Conference on Communications (ICC), pp. 6011–6017. 2015.
 \item Jason B Ernst, Stefan C Kremer, and Joel JPC Rodrigues. A survey of QOS/QOE mechanisms in heterogeneous wireless networks. Physical Communication, 13:61–72, 2014.
-%\smallskip
 \end{itemize}
 
 
@@ -198,15 +219,16 @@ Experienced, distributed systems software architect \& developer. Passionate abo
 
 \cvachievement{\faTrophy}{MITACs Cluster Grant, 2018}{Awarded \$2.13M MITACs Cluster Grant to support 14 PhD students and 4 PDFs}
 
+\smallskip
+
 \newpage
 
 \cvsection{Volunteer}
 
 \cvevent{Future of Computing Academy}{Association of Computing Machinery}{}{}
 \begin{itemize}
-\item Co-authored \href{https://acm-fca.org/2018/03/29/negativeimpacts/}{Negative Impacts} paper, which recieved coverage in New York Times.
-    \item Served on executive board shaping strategy, recruitment and as a liason between 46 members and broader ACM.
-    \item Attended ACM Turing Awards in 2017, ACM Committees in 2018 and 2019.
+\item Co-authored \href{https://acm-fca.org/2018/03/29/negativeimpacts/}{Negative Impacts} paper, covered in New York Times.
+    \item Served on executive board; liaison between 46 members and broader ACM.
 \end{itemize}
 
 \divider
